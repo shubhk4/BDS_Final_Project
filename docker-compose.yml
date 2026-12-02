@@ -1,0 +1,16 @@
+services:
+  cfg:
+    image: mongo:8.0
+    command: mongod --configsvr --replSet cfgrs --port 27017 --bind_ip_all
+  shard1:
+    image: mongo:8.0
+    command: mongod --shardsvr --replSet shard1rs --port 27017 --bind_ip_all
+  shard2:
+    image: mongo:8.0
+    command: mongod --shardsvr --replSet shard2rs --port 27017 --bind_ip_all
+  mongos:
+    image: mongo:8.0
+    command: mongos --configdb cfgrs/cfg:27017 --bind_ip_all --port 27017
+    ports:
+      - "27018:27017"   # 27018 so it doesn't clash with your existing container
+    depends_on: [cfg, shard1, shard2]
