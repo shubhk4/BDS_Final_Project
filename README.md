@@ -12,16 +12,16 @@ The emphasis is on explaining **why a query behaves as it does**, using executio
 
 | Script | Topic | What it examines |
 |---|---|---|
-| [`q1.sh`](q1.sh) | Query scope | Filtering fastballs, aggregating average release speed, and joining pitches to a reference collection. |
+| [`q1.sh`](q1.sh) | Scope | Filtering fastballs, aggregating average release speed, and joining pitches to a reference collection. |
 | [`q2.sh`](q2.sh) | Partitioning | Shard keys, chunk ranges, documents and bytes per shard, and routing for individual document lookups. |
-| [`q3.sh`](q3.sh) | Shuffle and execution | MongoDB aggregation plans and a Spark grouping query, including Spark's physical plan and shuffle evidence. |
-| [`q4.sh`](q4.sh) | Distributed execution | Standalone baseline, two-shard cluster initialization, data migration, and sharded aggregation plans. |
-| [`q5.sh`](q5.sh) | Filtering and indexing | Collection scans versus indexed access for `release_speed >= 100`, with an optional forced-scan control. |
-| [`q6.sh`](q6.sh) | Join strategies | `$lookup` algorithm selection on a standalone server and join placement in a sharded cluster. |
-| [`q7.sh`](q7.sh) | Shard-key skew | Balanced versus skewed synthetic data, controlled range placement, and repeated per-shard measurements. |
-| [`q8.sh`](q8.sh) | Caching and materialization | WiredTiger cache counters, explicitly materialized pitch counts, and materialization staleness. |
-| [`q9.sh`](q9.sh) | Replication and write concerns | Majority-loss behavior and acknowledged-write timing with `w: 1` versus `w: "majority"`. |
-| [`q10.sh`](q10.sh) | Index and storage internals | Compound indexes, covered queries, planner behavior, compression, journaling, checkpoints, and snapshot reads. |
+| [`q3.sh`](q3.sh) | Shuffle | MongoDB aggregation plans and a Spark grouping query, including Spark's physical plan and shuffle evidence. |
+| [`q4.sh`](q4.sh) | Plan Reading | Standalone baseline, two-shard cluster initialization, data migration, and sharded aggregation plans. |
+| [`q5.sh`](q5.sh) | Pushdown | Collection scans versus indexed access for `release_speed >= 100`, with an optional forced-scan control. |
+| [`q6.sh`](q6.sh) | Join Strategy | `$lookup` algorithm selection on a standalone server and join placement in a sharded cluster. |
+| [`q7.sh`](q7.sh) | Skew | Balanced versus skewed synthetic data, controlled range placement, and repeated per-shard measurements. |
+| [`q8.sh`](q8.sh) | Caching / Materialization | WiredTiger cache counters, explicitly materialized pitch counts, and materialization staleness. |
+| [`q9.sh`](q9.sh) | PACELC | Majority-loss behavior and acknowledged-write timing with `w: 1` versus `w: "majority"`. |
+| [`q10.sh`](q10.sh) | New Features | Compound indexes, covered queries, planner behavior, compression, journaling, checkpoints, and snapshot reads. |
 
 [`docker-compose.yml`](docker-compose.yml) defines the shared sharded cluster used by Q2, Q4, Q6, and Q10. Q7 and Q9 create their own isolated Docker environments.
 
